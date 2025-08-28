@@ -9,7 +9,6 @@ import time
 import logging
 from datetime import datetime
 from flask import Flask, Response, render_template, request, redirect, url_for, jsonify
-from rover.utils.gpio_mock import GPIOController
 from rover.core.motor_controller import MotorController
 
 # Configure logging
@@ -19,9 +18,8 @@ logger = logging.getLogger(__name__)
 # Initialize Flask app
 app = Flask(__name__)
 
-# Initialize system components
-gpio = GPIOController()
-motor_controller = MotorController(gpio)
+# Initialize system components  
+motor_controller = MotorController()  # Auto-detects GPIO controller
 camera_stream = None
 
 # Camera streaming class (will be initialized when needed)
